@@ -1831,28 +1831,6 @@ function controls() {
   add('Music', Snd.on.music, () => (Snd.on.music = !Snd.on.music));
   if (!B && phase === 'day') add('Menu', false, title);
 }
-function camButtons() {
-  const c = $('#cam');
-  [
-    ['Turn the view left', '<path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M8 1.5 6.6 6.2l4.7 1.4"/>', () => turn(1)],
-    ['Turn the view right', '<path d="M20 12a8 8 0 1 1-3-6.2"/><path d="m16 1.5 1.4 4.7-4.7 1.4"/>', () => turn(-1)],
-    [
-      'Whole field',
-      '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
-      () => {
-        home = 29;
-        letGo();
-        cam.gx = cam.gz = 0;
-        cam.gd = home;
-        cam.gp = 0.66;
-      },
-    ],
-  ].forEach(([t, s, f]) => {
-    const b = el(`<button aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24">${s}</svg></button>`);
-    b.onclick = f;
-    c.append(b);
-  });
-}
 const TABS = { build: 'Build', heroes: 'Heroes', shop: 'Shop', tonight: 'Tonight' };
 function panel() {
   if (phase !== 'day') return;
@@ -2304,7 +2282,7 @@ function battlePanel() {
     $('#foot').style.display = 'none';
     body.dataset.t = '';
     body.innerHTML =
-      '<div id="bl"><h2>Your plan is running</h2><p class="q">Click a hero to follow them. Drag the field to look around.</p></div>';
+      '<div id="bl"><h2>Your plan is running</h2><p class="q">Click a hero to follow them, and again to let go. Drag the field to look around.</p></div>';
     B.u
       .filter((u) => !u.team)
       .forEach((u) => {
@@ -3034,7 +3012,6 @@ else {
     G = JSON.parse(localStorage[KEY] || 'null');
   } catch {}
   size();
-  camButtons();
   if (G && G.map && G.boons) {
     dayStart = copy(G);
     saved = true;

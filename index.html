@@ -89,8 +89,7 @@
         pointer-events: none;
       }
       .chip,
-      #ctl button,
-      #cam button {
+      #ctl button {
         background: #fff8ea;
         border-radius: 10px;
         font-weight: 700;
@@ -137,7 +136,7 @@
         display: flex;
         gap: 6px;
         flex-wrap: wrap;
-        max-width: calc(100% - 190px);
+        max-width: calc(100% - 32px);
       }
       #ctl button {
         padding: 7px 13px;
@@ -145,30 +144,7 @@
       #ctl button[aria-pressed='true'] {
         background: #ffd35c;
       }
-      #cam {
-        position: absolute;
-        right: 16px;
-        bottom: 16px;
-        display: flex;
-        gap: 6px;
-      }
-      #cam button {
-        width: 42px;
-        height: 42px;
-        display: grid;
-        place-items: center;
-      }
-      #cam svg {
-        width: 22px;
-        height: 22px;
-        fill: none;
-        stroke: #22203a;
-        stroke-width: 2.6;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      #ctl button:hover,
-      #cam button:hover {
+      #ctl button:hover {
         background: #fff;
       }
       #tip {
@@ -733,19 +709,11 @@
         #ctl {
           left: 8px;
           bottom: 8px;
-          max-width: calc(100% - 150px);
+          max-width: calc(100% - 16px);
         }
         #ctl button {
           padding: 5px 9px;
           font-size: 12px;
-        }
-        #cam {
-          right: 8px;
-          bottom: 8px;
-        }
-        #cam button {
-          width: 38px;
-          height: 38px;
         }
         #tip {
           font-size: 12.5px;
@@ -834,7 +802,6 @@
       }
       body.title #side,
       body.title #hud,
-      body.title #cam,
       body.title #tip {
         display: none;
       }
@@ -1040,9 +1007,9 @@
         .boons small {
           align-self: start;
         }
-        body.full #ctl {
-          max-width: calc(100% - 16px);
-          bottom: 54px;
+        body.full #cut,
+        body.full #tip {
+          bottom: 84px;
         }
         body.title {
           grid-template-columns: 1fr;
@@ -1083,7 +1050,6 @@
       <div id="hud"></div>
       <div id="cut"></div>
       <div id="ctl"></div>
-      <div id="cam"></div>
       <div id="tip" role="status"></div>
       <div id="title"></div>
       <button id="skip">Skip</button>
