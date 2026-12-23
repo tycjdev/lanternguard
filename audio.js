@@ -11,11 +11,16 @@
     heat = 0,
     bus;
   const hz = (n) => 440 * 2 ** ((n - 69) / 12);
+  // minimized or in another tab: freeze the sound clock, so a song carries on from the same note
+  function awake() {
+    if (!ac) return;
+    if (document.hidden) ac.suspend();
+    else if (ac.state !== 'running') ac.resume().catch(() => {});
+  }
+  document.addEventListener('visibilitychange', awake);
+  addEventListener('pointerdown', awake); // some phones only let sound return after a tap
   function wake() {
-    if (ac) {
-      if (ac.state === 'suspended') ac.resume();
-      return;
-    }
+    if (ac) return awake();
     try {
       ac = new AudioContext();
     } catch {
@@ -1107,6 +1112,7 @@
   }
 
   function tick() {
+    if (document.hidden) return;
     if (!mg) hall();
     if (mg.on !== on.music) {
       mg.on = on.music;
